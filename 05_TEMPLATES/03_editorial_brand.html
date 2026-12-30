@@ -1,0 +1,144 @@
+<!doctype html>
+<!--
+  03_editorial_brand — Rainbow Bridge × 신문 에디토리얼 스타일 (1080×1080)
+  - 크림 종이 + 브라운 잉크, 세리프 헤드라인, 가는 괘선, 마스트헤드
+  - 진저는 강조 한 곳에만. 무지개는 마스트헤드 아래 5색 괘선으로만
+  - 헤드라인 세리프(Noto Serif KR)는 에디토리얼 톤을 위해 브랜드 추천 폰트 대신 사용
+  카드 종류: .card.cover / .card.body / .card.cta — 복제해서 문구만 교체
+  로고: 밝은 배경 → logodarkblue.png, 어두운 배경 → logowhite.png
+        (파일이 없으면 logo_icon.png + 워드마크로 대체 표시)
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>03 editorial brand</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&display=swap">
+<style>
+  :root {
+    /* 04_BRAND_INFO 컬러 */
+    --ginger: #E8843C;
+    --brown: #5E3424;
+    --cream: #FBF3E4;
+    --red: #F05050; --orange: #F09030; --yellow: #F0D040; --green: #40C070; --purple: #9060F0;
+    /* 지면 */
+    --ink: #2E1C14;
+    --ink-soft: #5E3424;
+    --rule: #2E1C14;
+    --hair: rgba(46, 28, 20, 0.22);
+    --serif: "Noto Serif KR", serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #d8d2c6; font-family: "Pretendard", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+  .deck { display: flex; flex-direction: column; gap: 40px; padding: 40px; align-items: center; }
+
+  .card {
+    position: relative;
+    width: 1080px; height: 1080px;
+    padding: 64px 80px 64px;
+    background: var(--cream);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* 마스트헤드 */
+  .mast { text-align: center; }
+  .mast .meta { display: flex; justify-content: space-between; font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); padding-bottom: 14px; border-bottom: 1px solid var(--hair); }
+  .mast .name { font-family: var(--serif); font-weight: 900; font-size: 64px; letter-spacing: -0.01em; padding: 18px 0 14px; display: flex; justify-content: center; }
+  .mast .name img { height: 60px; }
+  .rainbow-rule { height: 6px; display: flex; }
+  .rainbow-rule i { flex: 1; }
+  .rule-2 { border-top: 3px solid var(--rule); border-bottom: 1px solid var(--rule); height: 8px; margin-top: 6px; }
+
+  .section { margin-top: 44px; font-size: 22px; font-weight: 700; letter-spacing: 0.14em; color: var(--ginger); text-transform: uppercase; }
+  .headline { margin-top: 18px; font-family: var(--serif); font-weight: 900; font-size: 92px; line-height: 1.18; letter-spacing: -0.035em; }
+  .headline em { font-style: normal; color: var(--ginger); }
+  .dek { margin-top: 28px; font-family: var(--serif); font-size: 34px; line-height: 1.6; color: var(--ink-soft); }
+  .byline { margin-top: auto; padding-top: 22px; border-top: 1px solid var(--hair); display: flex; justify-content: space-between; align-items: center; font-size: 22px; color: var(--ink-soft); letter-spacing: 0.02em; }
+
+  /* 본문: 2단 + 드롭캡 + 풀쿼트 */
+  .cols { margin-top: 56px; flex: 1; align-items: center; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .cols p { font-family: var(--serif); font-size: 32px; line-height: 1.75; color: var(--ink); }
+  .cols p:first-child::first-letter { float: left; font-size: 112px; line-height: 0.85; font-weight: 900; padding: 8px 14px 0 0; color: var(--brown); }
+  .cols .quote { border-left: 1px solid var(--hair); padding-left: 40px; display: flex; flex-direction: column; justify-content: center; }
+  .cols .quote b { font-family: var(--serif); font-weight: 700; font-size: 50px; line-height: 1.35; letter-spacing: -0.02em; }
+  .cols .quote b::before { content: "“"; display: block; font-size: 96px; line-height: 0.6; color: var(--ginger); margin-bottom: 18px; }
+  .body .headline { font-size: 76px; }
+
+  /* CTA: 반전 지면 */
+  .cta { background: var(--ink); color: var(--cream); }
+  .cta .mast .meta { color: rgba(251, 243, 228, 0.6); border-color: rgba(251, 243, 228, 0.2); }
+  .cta .rule-2 { border-color: var(--cream); }
+  .cta .dek { color: rgba(251, 243, 228, 0.78); }
+  .cta .byline { color: rgba(251, 243, 228, 0.6); border-color: rgba(251, 243, 228, 0.2); }
+  .box { margin-top: 48px; padding: 32px 40px; border: 1px solid rgba(251, 243, 228, 0.4); display: flex; justify-content: space-between; align-items: center; }
+  .box span { font-size: 26px; color: rgba(251, 243, 228, 0.7); }
+  .box b { font-size: 34px; font-weight: 700; color: var(--ginger); }
+
+  .wordmark { display: inline-flex; align-items: center; gap: 16px; }
+  .wordmark img { height: 60px; }
+  .byline .wordmark { gap: 12px; font-size: 24px; }
+  .byline .wordmark img { height: 44px; }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- COVER -->
+  <section class="card cover">
+    <header class="mast">
+      <div class="meta"><span>Vol. 01</span><span>For everyone who loves cats</span><span>2026</span></div>
+      <div class="name"><img data-logo="dark" alt="Rainbow Bridge"></div>
+      <div class="rainbow-rule"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--yellow)"></i><i style="background:var(--green)"></i><i style="background:var(--purple)"></i></div>
+    </header>
+    <p class="section">오늘의 이야기</p>
+    <h1 class="headline">모든 페이지 구석에<br>작은 <em>무지개 문</em>이<br>생겼습니다</h1>
+    <p class="dek">똑똑 두드리면, 고양이가 걸어 나와 인사합니다.<br>고양이를 사랑하는 사람, 그리워하는 사람을 위해.</p>
+    <div class="byline"><span>Rainbow Bridge · Chrome 확장 프로그램</span><span>넘겨 보기 →</span></div>
+  </section>
+
+  <!-- BODY -->
+  <section class="card body">
+    <header class="mast">
+      <div class="meta"><span>02</span><span>Rainbow Bridge</span><span>Feature</span></div>
+      <div class="rule-2"></div>
+    </header>
+    <p class="section">문 너머의 일상</p>
+    <h2 class="headline">고양이는 오늘도<br>페이지 위를 <em>산책</em>합니다</h2>
+    <div class="cols">
+      <p>사진 위에 오르고, 박스에 앉고, 하품을 하고, 두리번거립니다. 마우스를 움직이면 따라오고, 쓰다듬으면 골골송을 부릅니다.</p>
+      <div class="quote"><b>방문할 때마다<br>다른 고양이가<br>찾아옵니다.</b></div>
+    </div>
+    <div class="byline"><span>치즈 · 고등어 · 은색 · 검정 · 흰색</span><span>02 / 07</span></div>
+  </section>
+
+  <!-- CTA -->
+  <section class="card cta">
+    <header class="mast">
+      <div class="meta"><span>07</span><span>Rainbow Bridge</span><span>Last page</span></div>
+      <div class="rule-2"></div>
+    </header>
+    <p class="section">독자에게</p>
+    <h2 class="headline" style="font-size:120px">첫 노크를<br>해 보세요</h2>
+    <p class="dek">계정도, 광고도, 추적도 없이.<br>모든 것은 내 컴퓨터 안에서만.</p>
+    <div class="box"><span>Chrome 웹 스토어에서</span><b>‘Rainbow Bridge’ 검색 →</b></div>
+    <div class="byline"><img data-logo="white" alt="Rainbow Bridge" style="height:48px"><span>07 / 07</span></div>
+  </section>
+
+</div>
+<script>
+  // 로고 연결: dark → 밝은 배경용, white → 어두운 배경용. 파일이 없으면 아이콘 + 워드마크
+  const LOGO = { dark: "../04_BRAND_INFO/logodarkblue.png", white: "../04_BRAND_INFO/logowhite.png" };
+  document.querySelectorAll("img[data-logo]").forEach((img) => {
+    img.onerror = () => {
+      const w = document.createElement("span");
+      w.className = "wordmark";
+      w.innerHTML = '<img src="../04_BRAND_INFO/logo_icon.png" alt="">Rainbow Bridge';
+      img.replaceWith(w);
+    };
+    img.src = LOGO[img.dataset.logo];
+  });
+</script>
+</body>
+</html>

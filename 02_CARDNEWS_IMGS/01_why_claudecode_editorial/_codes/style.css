@@ -1,0 +1,247 @@
+/* 01_why_claudecode_editorial — 공통 스타일 (1080×1080) */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+:root {
+  --ink: #15171c;
+  --ink-soft: #2a2d35;
+  --paper: #f5f1e8;
+  --paper-deep: #ebe5d8;
+  --muted: #6e6a62;
+  --line: rgba(21, 23, 28, 0.12);
+  --accent: #f26b3a;
+  --accent-soft: #fde3d8;
+  --mono: "SF Mono", "JetBrains Mono", Menlo, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { width: 1080px; height: 1080px; }
+
+body {
+  font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow: hidden;
+}
+
+.card {
+  position: relative;
+  width: 1080px;
+  height: 1080px;
+  padding: 88px 96px 80px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── 상단 바 ── */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+.eyebrow::before {
+  content: "";
+  width: 36px;
+  height: 3px;
+  background: currentColor;
+}
+.num {
+  font-family: var(--mono);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+/* ── 본문 ── */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.headline {
+  font-size: 84px;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+}
+.headline em {
+  font-style: normal;
+  color: var(--accent);
+}
+.body {
+  margin-top: 44px;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  color: var(--ink-soft);
+}
+
+/* ── 시각 요소 ── */
+.visual { margin-top: 56px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 16px; }
+.chip {
+  padding: 16px 30px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.chip.fill { background: var(--ink); color: var(--paper); }
+.chip.strike {
+  border-color: var(--line);
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--accent);
+}
+
+.flow { display: flex; align-items: center; gap: 24px; }
+.flow .step {
+  flex: 1;
+  padding: 30px 34px;
+  border-radius: 24px;
+  background: #fff;
+  border: 2px solid var(--line);
+}
+.flow .step.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.flow .step small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 22px;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.flow .step b { font-size: 36px; font-weight: 700; letter-spacing: -0.03em; }
+.flow .arrow { font-size: 44px; color: var(--accent); font-weight: 700; }
+
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.compare .box {
+  padding: 30px 34px;
+  border-radius: 24px;
+  border: 2px solid var(--line);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.compare .box .mark {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+.compare .no { color: var(--muted); }
+.compare .no .mark { background: var(--paper-deep); color: var(--muted); }
+.compare .yes { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.compare .yes .mark { background: var(--accent); color: #fff; }
+
+/* ── 하단 바 ── */
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 32px;
+  border-top: 2px solid var(--line);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+}
+.progress { display: flex; gap: 8px; }
+.progress i {
+  width: 28px; height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.progress i.on { background: var(--accent); width: 56px; }
+
+/* ── 다크 카드 (cover) ── */
+.dark { background: var(--ink); color: var(--paper); }
+.dark .headline { font-size: 112px; line-height: 1.14; letter-spacing: -0.045em; }
+.dark .body { color: rgba(245, 241, 232, 0.72); }
+.dark .num, .dark .foot { color: rgba(245, 241, 232, 0.5); }
+.dark .foot { border-color: rgba(245, 241, 232, 0.14); }
+.dark .progress i { background: rgba(245, 241, 232, 0.18); }
+.dark .progress i.on { background: var(--accent); }
+
+.terminal {
+  position: absolute;
+  top: 190px;
+  right: -40px;
+  width: 470px;
+  border-radius: 20px;
+  background: #1f2229;
+  border: 1px solid rgba(245, 241, 232, 0.1);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  transform: rotate(4deg);
+  font-family: var(--mono);
+  font-size: 24px;
+  color: rgba(245, 241, 232, 0.55);
+  overflow: hidden;
+}
+.terminal .bar { display: flex; gap: 10px; padding: 18px 22px; background: #262a32; }
+.terminal .bar i { width: 14px; height: 14px; border-radius: 50%; background: #3d424d; }
+.terminal pre { padding: 24px 26px 30px; line-height: 1.7; font-family: inherit; }
+.terminal .p { color: var(--accent); }
+.cursor {
+  display: inline-block;
+  width: 14px; height: 28px;
+  background: var(--accent);
+  vertical-align: -5px;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.swipe {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ── CTA 카드 ── */
+.cta { background: var(--accent); color: #fff; }
+.cta .eyebrow { color: var(--ink); }
+.cta .headline { font-size: 88px; color: #fff; }
+.cta .headline em { color: var(--ink); }
+.cta .body { color: rgba(255, 255, 255, 0.92); }
+.cta .num, .cta .foot { color: rgba(21, 23, 28, 0.6); }
+.cta .foot { border-color: rgba(21, 23, 28, 0.18); }
+.cta .progress i { background: rgba(21, 23, 28, 0.18); }
+.cta .progress i.on { background: var(--ink); }
+.url {
+  margin-top: 56px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 36px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.url span { color: var(--accent); }

@@ -1,0 +1,169 @@
+<!doctype html>
+<!--
+  02_airbnb_brand — Rainbow Bridge × 숙소 리스팅 스타일 (1080×1080)
+  - 흰 바탕, 둥근 모서리, 부드러운 그림자, 진저 포인트 버튼
+  - 둥근 헤드라인(Gmarket Sans) + 본문 Pretendard + 영문 Nunito
+  - 무지개는 상단 얇은 띠와 태그 점(dot)으로만
+  카드 종류: .card.cover / .card.body / .card.cta — 복제해서 문구만 교체
+  로고: 밝은 배경 → logodarkblue.png, 어두운 배경 → logowhite.png
+        (파일이 없으면 logo_icon.png + 워드마크로 대체 표시)
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>02 airbnb brand</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap">
+<style>
+  @font-face { font-family: "GmarketSans"; font-weight: 700; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff") format("woff"); }
+  @font-face { font-family: "GmarketSans"; font-weight: 500; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff") format("woff"); }
+  :root {
+    /* 04_BRAND_INFO 컬러 */
+    --ginger: #E8843C;
+    --ginger-deep: #D06A22;
+    --brown: #5E3424;
+    --cream: #FBF3E4;
+    --red: #F05050; --orange: #F09030; --yellow: #F0D040; --green: #40C070; --purple: #9060F0;
+    /* 리스팅 UI */
+    --white: #FFFFFF;
+    --text: #2E1C14;
+    --muted: #8C7B71;
+    --line: #EDE4D6;
+    --shadow: 0 6px 16px rgba(46, 28, 20, 0.08), 0 24px 48px rgba(46, 28, 20, 0.10);
+    --head: "GmarketSans", "Pretendard", sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #e9e9e9; font-family: "Pretendard", sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+  .deck { display: flex; flex-direction: column; gap: 40px; padding: 40px; align-items: center; }
+
+  .card {
+    position: relative;
+    width: 1080px; height: 1080px;
+    padding: 80px 88px 72px;
+    background: var(--white);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .card::before { /* 무지개 띠 */
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 10px;
+    background: linear-gradient(90deg, var(--red) 0 20%, var(--orange) 0 40%, var(--yellow) 0 60%, var(--green) 0 80%, var(--purple) 0);
+  }
+
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .top .en { font-family: "Nunito", sans-serif; font-size: 26px; font-weight: 800; color: var(--muted); }
+  .logo-slot img { height: 44px; display: block; }
+  .wordmark { display: inline-flex; align-items: center; gap: 12px; font-family: "Nunito", sans-serif; font-size: 28px; font-weight: 800; color: var(--text); }
+  .wordmark img { height: 44px; }
+
+  .headline { font-family: var(--head); font-weight: 700; font-size: 84px; line-height: 1.22; letter-spacing: -0.03em; }
+  .headline em { font-style: normal; color: var(--ginger); }
+  .sub { margin-top: 28px; font-size: 34px; line-height: 1.55; color: var(--muted); letter-spacing: -0.02em; }
+
+  /* 커버: 리스팅 사진 카드 */
+  .photo {
+    margin-top: 48px;
+    height: 500px;
+    border-radius: 32px;
+    background: radial-gradient(70% 90% at 50% 100%, #F6D9B8, var(--cream));
+    box-shadow: var(--shadow);
+    display: grid; place-items: center;
+    position: relative;
+  }
+  .photo img { width: 256px; height: 256px; image-rendering: auto; }
+  .photo .badge {
+    position: absolute; top: 28px; left: 28px;
+    padding: 12px 22px; border-radius: 999px;
+    background: var(--white); font-size: 24px; font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .cover .headline { margin-top: 48px; font-size: 76px; }
+  .cover .sub { margin-top: 18px; }
+
+  /* 본문: 리스트 카드 */
+  .body .headline { margin-top: 56px; }
+  .list { margin-top: 44px; display: flex; flex-direction: column; border-top: 2px solid var(--line); }
+  .row { display: flex; align-items: center; gap: 28px; padding: 26px 0; border-bottom: 2px solid var(--line); font-size: 36px; font-weight: 600; letter-spacing: -0.02em; }
+  .row .ic { width: 72px; height: 72px; border-radius: 20px; background: var(--cream); display: grid; place-items: center; font-size: 36px; }
+  .row small { display: block; font-size: 26px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+
+  /* CTA: 예약 패널 */
+  .cta { background: var(--cream); }
+  .panel {
+    margin: auto 0;
+    padding: 64px;
+    border-radius: 36px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+  }
+  .panel .headline { font-size: 76px; }
+  .facts { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .fact { padding: 14px 26px; border-radius: 999px; border: 2px solid var(--line); font-size: 26px; font-weight: 600; }
+  .btn {
+    margin-top: 48px;
+    display: block; text-align: center;
+    padding: 32px; border-radius: 20px;
+    background: linear-gradient(90deg, var(--ginger), var(--ginger-deep));
+    color: var(--white); font-size: 38px; font-weight: 700; letter-spacing: -0.02em;
+  }
+  .note { margin-top: 20px; text-align: center; font-size: 24px; color: var(--muted); }
+  .page { font-family: "Nunito", sans-serif; font-size: 24px; font-weight: 800; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- COVER -->
+  <section class="card cover">
+    <div class="top"><div class="logo-slot"><img data-logo="dark" alt="Rainbow Bridge"></div><span class="en">Chrome Extension</span></div>
+    <div class="photo">
+      <span class="badge">🌈 무지개 문 너머</span>
+      <img src="../04_BRAND_INFO/logo_icon.png" alt="">
+    </div>
+    <h1 class="headline">똑똑, <em>고양이</em>가<br>놀러 왔어요</h1>
+    <p class="sub">모든 페이지 구석의 작은 무지개 문</p>
+  </section>
+
+  <!-- BODY -->
+  <section class="card body">
+    <div class="top"><div class="logo-slot"><img data-logo="dark" alt="Rainbow Bridge"></div><span class="page">02 / 07</span></div>
+    <h2 class="headline">문을 열면<br><em>이런 일</em>이 생겨요</h2>
+    <div class="list">
+      <div class="row"><span class="ic">🚪</span><div>노크하면 고양이가 인사<small>무지개 빛 속에서 걸어 나와요</small></div></div>
+      <div class="row"><span class="ic">🐾</span><div>페이지 위를 산책<small>사진·박스에 오르고, 앉고, 하품하고</small></div></div>
+      <div class="row"><span class="ic">💛</span><div>쓰다듬으면 골골송<small>마우스를 따라 폴짝 뛰기도 해요</small></div></div>
+      <div class="row"><span class="ic">🐱</span><div>매번 다른 고양이<small>치즈·고등어·은빛·까망이·하양이</small></div></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="card cta">
+    <div class="top"><div class="logo-slot"><img data-logo="dark" alt="Rainbow Bridge"></div><span class="page">07 / 07</span></div>
+    <div class="panel">
+      <h2 class="headline">오늘은 어떤<br><em>고양이</em>가 나올까요?</h2>
+      <div class="facts">
+        <span class="fact"><i class="dot" style="background:var(--green)"></i> 계정 없음</span>
+        <span class="fact"><i class="dot" style="background:var(--yellow)"></i> 광고 없음</span>
+        <span class="fact"><i class="dot" style="background:var(--purple)"></i> 추적 없음</span>
+      </div>
+      <span class="btn">Chrome에 추가하고 첫 노크하기</span>
+      <p class="note">Chrome 웹 스토어에서 'Rainbow Bridge' 검색</p>
+    </div>
+  </section>
+
+</div>
+<script>
+  // 로고 연결: dark → 밝은 배경용, white → 어두운 배경용. 파일이 없으면 아이콘 + 워드마크
+  const LOGO = { dark: "../04_BRAND_INFO/logodarkblue.png", white: "../04_BRAND_INFO/logowhite.png" };
+  document.querySelectorAll("img[data-logo]").forEach((img) => {
+    img.onerror = () => {
+      const w = document.createElement("span");
+      w.className = "wordmark";
+      w.innerHTML = '<img src="../04_BRAND_INFO/logo_icon.png" alt="">Rainbow Bridge';
+      img.replaceWith(w);
+    };
+    img.src = LOGO[img.dataset.logo];
+  });
+</script>
+</body>
+</html>

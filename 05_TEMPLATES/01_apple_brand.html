@@ -1,0 +1,129 @@
+<!doctype html>
+<!--
+  01_apple_brand — Rainbow Bridge × 키노트 스타일 (1080×1080)
+  - 큰 글자 하나, 넓은 여백, 중앙 정렬. 한 장에 메시지 하나
+  - 어두운 무대(cover·cta) + 밝은 무대(body) 교차
+  - 무지개는 헤드라인 그라데이션 텍스트로만 포인트
+  카드 종류: .card.cover / .card.body / .card.cta — 복제해서 문구만 교체
+  로고: 밝은 배경 → logodarkblue.png, 어두운 배경 → logowhite.png
+        (파일이 없으면 logo_icon.png + 워드마크로 대체 표시)
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>01 apple brand</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    /* 04_BRAND_INFO 컬러 */
+    --ginger: #E8843C;
+    --brown: #5E3424;
+    --cream: #FBF3E4;
+    --red: #F05050; --orange: #F09030; --yellow: #F0D040; --green: #40C070; --purple: #9060F0;
+    /* 키노트 무대 */
+    --stage: #140C08;          /* 브라운을 깊게 낮춘 무대색 */
+    --stage-text: #FBF3E4;
+    --stage-muted: rgba(251, 243, 228, 0.56);
+    --light: #FFFFFF;
+    --light-muted: #8A7A70;
+    --rainbow: linear-gradient(90deg, var(--red), var(--orange), var(--yellow), var(--green), var(--purple));
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #2b2b2b; font-family: "Pretendard", sans-serif; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+  .deck { display: flex; flex-direction: column; gap: 40px; padding: 40px; align-items: center; }
+
+  .card {
+    position: relative;
+    width: 1080px; height: 1080px;
+    padding: 96px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+  .cover, .cta { background: var(--stage); color: var(--stage-text); }
+  .body { background: var(--light); color: var(--brown); }
+
+  /* 무대 조명 */
+  .cover::before, .cta::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(60% 50% at 50% 42%, rgba(232, 132, 60, 0.22), transparent 70%);
+  }
+  .card > * { position: relative; }
+
+  .kicker { font-size: 30px; font-weight: 600; letter-spacing: -0.01em; color: var(--ginger); margin-bottom: 36px; }
+  .headline { font-size: 128px; font-weight: 800; line-height: 1.08; letter-spacing: -0.05em; }
+  .headline .grad { background: var(--rainbow); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { margin-top: 44px; font-size: 36px; font-weight: 500; line-height: 1.5; letter-spacing: -0.02em; }
+  .cover .sub, .cta .sub { color: var(--stage-muted); }
+  .body .sub { color: var(--light-muted); }
+  .body .headline { font-size: 104px; }
+
+  /* 본문 카드: 숫자 하나 크게 */
+  .stat { font-size: 260px; font-weight: 800; line-height: 1; letter-spacing: -0.06em; color: var(--ginger); }
+
+  .door { width: 168px; height: 168px; margin-bottom: 56px; border-radius: 40px; background: var(--cream); display: grid; place-items: center; }
+  .door img { width: 128px; height: 128px; }
+
+  .btn {
+    margin-top: 64px;
+    padding: 26px 52px; border-radius: 999px;
+    background: var(--stage-text); color: var(--stage);
+    font-size: 34px; font-weight: 700; letter-spacing: -0.02em;
+  }
+
+  /* 로고: 하단 중앙 고정 */
+  .logo-slot { position: absolute; bottom: 64px; left: 0; right: 0; display: flex; justify-content: center; }
+  .logo-slot img { height: 44px; }
+  .wordmark { display: inline-flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
+  .wordmark img { height: 40px; }
+  .cover .wordmark, .cta .wordmark { color: var(--stage-text); }
+  .body .wordmark { color: var(--brown); }
+  .page { position: absolute; top: 64px; right: 72px; font-size: 24px; font-weight: 500; opacity: 0.45; }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- COVER -->
+  <section class="card cover">
+    <p class="kicker">Chrome 확장 프로그램</p>
+    <h1 class="headline">똑똑,<br><span class="grad">고양이가</span><br>놀러 왔어요</h1>
+    <p class="sub">모든 페이지 구석의 작은 무지개 문</p>
+    <div class="logo-slot"><img data-logo="white" alt="Rainbow Bridge"></div>
+  </section>
+
+  <!-- BODY -->
+  <section class="card body">
+    <span class="page">02</span>
+    <p class="stat">5</p>
+    <h2 class="headline">매번 다른 고양이</h2>
+    <p class="sub">치즈, 고등어, 은빛, 까망이, 하양이.<br>오늘은 누가 나올까요?</p>
+    <div class="logo-slot"><img data-logo="dark" alt="Rainbow Bridge"></div>
+  </section>
+
+  <!-- CTA -->
+  <section class="card cta">
+    <div class="door"><img src="../04_BRAND_INFO/logo_icon.png" alt=""></div>
+    <h2 class="headline" style="font-size:104px">첫 노크를<br><span class="grad">해 보세요</span></h2>
+    <p class="sub">계정도, 광고도, 추적도 없이.</p>
+    <span class="btn">Chrome에 추가하기</span>
+    <div class="logo-slot"><img data-logo="white" alt="Rainbow Bridge"></div>
+  </section>
+
+</div>
+<script>
+  // 로고 연결: dark → 밝은 배경용, white → 어두운 배경용. 파일이 없으면 아이콘 + 워드마크
+  const LOGO = { dark: "../04_BRAND_INFO/logodarkblue.png", white: "../04_BRAND_INFO/logowhite.png" };
+  document.querySelectorAll("img[data-logo]").forEach((img) => {
+    img.onerror = () => {
+      const w = document.createElement("span");
+      w.className = "wordmark";
+      w.innerHTML = '<img src="../04_BRAND_INFO/logo_icon.png" alt="">Rainbow Bridge';
+      img.replaceWith(w);
+    };
+    img.src = LOGO[img.dataset.logo];
+  });
+</script>
+</body>
+</html>
